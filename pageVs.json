@@ -1,0 +1,329 @@
+{
+    "nodes": [{
+        "uuid": "6a2d293d-f204-4dcd-9295-b439b1a419ad",
+        "label": "on_render",
+        "module": "RENDERING_ENGINE_EVENTS",
+        "inputState": {
+            "IN": "before"
+        }
+    }, {
+        "uuid": "fd7b323d-3ccd-417a-b39b-24be9fb3050b",
+        "label": "set_vector",
+        "module": "VECTOR3",
+        "inputState": {
+            "a": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+            },
+            "x": 0,
+            "y": 0,
+            "z": 0
+        }
+    }, {
+        "uuid": "00c40fd6-63a1-4e3f-9ed0-34c6b1eb0021",
+        "label": "select_object3d",
+        "module": "OBJECT3D",
+        "inputState": {
+            "IN": "72aac2ad-d8e7-4712-b135-3e66e02b4184"
+        }
+    }, {
+        "uuid": "553b6d0f-6751-4fbc-b09d-664b8df70e31",
+        "label": "on_raycast",
+        "module": "RENDERING_ENGINE_EVENTS",
+        "inputState": {
+            "IN": "MOUSE_MOVE"
+        }
+    }, {
+        "uuid": "2a023de0-6417-41d0-aa3b-d9a5087b76f9",
+        "label": "branch",
+        "module": "FLOW_CONTROL",
+        "inputState": {
+            "condition": false
+        }
+    }, {
+        "uuid": "187f53af-2b92-49f5-93de-5273a66d1155",
+        "label": "set_vector",
+        "module": "VECTOR3",
+        "inputState": {
+            "a": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+            },
+            "x": 0,
+            "y": 0,
+            "z": 0
+        }
+    }, {
+        "uuid": "bb994998-e524-4236-b62a-fab578ddea3f",
+        "label": "equal",
+        "module": "OPERATORS",
+        "inputState": {
+            "a": "",
+            "b": ""
+        }
+    }, {
+        "uuid": "553e4638-d252-4229-a785-08e211a4fcc2",
+        "label": "select_object3d",
+        "module": "OBJECT3D",
+        "inputState": {
+            "IN": "62504398-db9a-402b-bd7e-86adc37095e4"
+        }
+    }, {
+        "uuid": "b64592cf-7525-4dc9-9966-0a0a89066586",
+        "label": "multiply",
+        "module": "MATH",
+        "inputState": {
+            "a": 0,
+            "b": 10
+        }
+    }, {
+        "uuid": "f9dd55f9-b6d0-4b5a-8a76-d7a68c47a03a",
+        "label": "select_object3d",
+        "module": "OBJECT3D",
+        "inputState": {
+            "IN": "661fe202-13ff-4060-8875-97865ce448c8"
+        }
+    }, {
+        "uuid": "b813c313-8095-4ff9-8a40-c1af9a09349b",
+        "label": "lerp",
+        "module": "VECTOR3",
+        "inputState": {
+            "a": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+            },
+            "b": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+            },
+            "c": 0
+        }
+    }],
+    "connections": [{
+        "type": "CONTROL",
+        "source": "553b6d0f-6751-4fbc-b09d-664b8df70e31",
+        "target": "2a023de0-6417-41d0-aa3b-d9a5087b76f9",
+        "output": {
+            "name": "EVENT_EXEC"
+        },
+        "input": {
+            "name": "EXEC"
+        }
+    }, {
+        "type": "DATA",
+        "source": "bb994998-e524-4236-b62a-fab578ddea3f",
+        "target": "2a023de0-6417-41d0-aa3b-d9a5087b76f9",
+        "output": {
+            "name": "OUT"
+        },
+        "input": {
+            "name": "condition"
+        }
+    }, {
+        "type": "CONTROL",
+        "source": "2a023de0-6417-41d0-aa3b-d9a5087b76f9",
+        "target": "187f53af-2b92-49f5-93de-5273a66d1155",
+        "output": {
+            "name": "true"
+        },
+        "input": {
+            "name": "EXEC"
+        }
+    }, {
+        "type": "DATA",
+        "source": "553e4638-d252-4229-a785-08e211a4fcc2",
+        "target": "bb994998-e524-4236-b62a-fab578ddea3f",
+        "output": {
+            "name": "OUT"
+        },
+        "input": {
+            "name": "b"
+        }
+    }, {
+        "type": "CONTROL",
+        "source": "6a2d293d-f204-4dcd-9295-b439b1a419ad",
+        "target": "fd7b323d-3ccd-417a-b39b-24be9fb3050b",
+        "output": {
+            "name": "EVENT_EXEC"
+        },
+        "input": {
+            "name": "EXEC"
+        }
+    }, {
+        "type": "DATA",
+        "source": "00c40fd6-63a1-4e3f-9ed0-34c6b1eb0021",
+        "target": "187f53af-2b92-49f5-93de-5273a66d1155",
+        "output": {
+            "name": "OUT",
+            "property": {
+                "name": "position"
+            }
+        },
+        "input": {
+            "name": "a"
+        }
+    }, {
+        "type": "DATA",
+        "source": "f9dd55f9-b6d0-4b5a-8a76-d7a68c47a03a",
+        "target": "b813c313-8095-4ff9-8a40-c1af9a09349b",
+        "output": {
+            "name": "OUT",
+            "property": {
+                "name": "position"
+            }
+        },
+        "input": {
+            "name": "a"
+        }
+    }, {
+        "type": "DATA",
+        "source": "b64592cf-7525-4dc9-9966-0a0a89066586",
+        "target": "b813c313-8095-4ff9-8a40-c1af9a09349b",
+        "output": {
+            "name": "OUT"
+        },
+        "input": {
+            "name": "c"
+        }
+    }, {
+        "type": "DATA",
+        "source": "00c40fd6-63a1-4e3f-9ed0-34c6b1eb0021",
+        "target": "b813c313-8095-4ff9-8a40-c1af9a09349b",
+        "output": {
+            "name": "OUT",
+            "property": {
+                "name": "position"
+            }
+        },
+        "input": {
+            "name": "b"
+        }
+    }, {
+        "type": "DATA",
+        "source": "f9dd55f9-b6d0-4b5a-8a76-d7a68c47a03a",
+        "target": "fd7b323d-3ccd-417a-b39b-24be9fb3050b",
+        "output": {
+            "name": "OUT",
+            "property": {
+                "name": "position"
+            }
+        },
+        "input": {
+            "name": "a"
+        }
+    }, {
+        "type": "DATA",
+        "source": "b813c313-8095-4ff9-8a40-c1af9a09349b",
+        "target": "fd7b323d-3ccd-417a-b39b-24be9fb3050b",
+        "output": {
+            "name": "OUT",
+            "property": {
+                "name": "x"
+            }
+        },
+        "input": {
+            "name": "x"
+        }
+    }, {
+        "type": "DATA",
+        "source": "b813c313-8095-4ff9-8a40-c1af9a09349b",
+        "target": "fd7b323d-3ccd-417a-b39b-24be9fb3050b",
+        "output": {
+            "name": "OUT",
+            "property": {
+                "name": "y"
+            }
+        },
+        "input": {
+            "name": "y"
+        }
+    }, {
+        "type": "DATA",
+        "source": "b813c313-8095-4ff9-8a40-c1af9a09349b",
+        "target": "fd7b323d-3ccd-417a-b39b-24be9fb3050b",
+        "output": {
+            "name": "OUT",
+            "property": {
+                "name": "z"
+            }
+        },
+        "input": {
+            "name": "z"
+        }
+    }, {
+        "type": "DATA",
+        "source": "553b6d0f-6751-4fbc-b09d-664b8df70e31",
+        "target": "187f53af-2b92-49f5-93de-5273a66d1155",
+        "output": {
+            "name": "event",
+            "property": {
+                "name": "point",
+                "property": {
+                    "name": "x"
+                }
+            }
+        },
+        "input": {
+            "name": "x"
+        }
+    }, {
+        "type": "DATA",
+        "source": "553b6d0f-6751-4fbc-b09d-664b8df70e31",
+        "target": "187f53af-2b92-49f5-93de-5273a66d1155",
+        "output": {
+            "name": "event",
+            "property": {
+                "name": "point",
+                "property": {
+                    "name": "y"
+                }
+            }
+        },
+        "input": {
+            "name": "y"
+        }
+    }, {
+        "type": "DATA",
+        "source": "553b6d0f-6751-4fbc-b09d-664b8df70e31",
+        "target": "187f53af-2b92-49f5-93de-5273a66d1155",
+        "output": {
+            "name": "event",
+            "property": {
+                "name": "point",
+                "property": {
+                    "name": "z"
+                }
+            }
+        },
+        "input": {
+            "name": "z"
+        }
+    }, {
+        "type": "DATA",
+        "source": "553b6d0f-6751-4fbc-b09d-664b8df70e31",
+        "target": "bb994998-e524-4236-b62a-fab578ddea3f",
+        "output": {
+            "name": "event",
+            "property": {
+                "name": "object"
+            }
+        },
+        "input": {
+            "name": "a"
+        }
+    }, {
+        "type": "DATA",
+        "source": "6a2d293d-f204-4dcd-9295-b439b1a419ad",
+        "target": "b64592cf-7525-4dc9-9966-0a0a89066586",
+        "output": {
+            "name": "delta_time"
+        },
+        "input": {
+            "name": "a"
+        }
+    }]
+}
